@@ -10,11 +10,11 @@ As our PHP utility functions continue to expand, this file will evolve according
 
 The function accepts a product/variation ID and loops through the WooCommerce cart to determine if the product/variation exists. It returns a true status if the product/variation is found; otherwise, it returns a false status.
 
-### Logic
+**Logic**
 
 Although WooCommerce provides a built-in function `find_product_in_cart($product_cart_id)` to check for product existence in the cart, it's limited to simple products only. To address this limitation, we've developed a custom function. For more details, refer to [WooCommerce: Check if Product ID is in the Cart](https://www.businessbloomer.com/woocommerce-easily-check-product-id-cart/).
 
-### Usage
+**Usage**
 
 This method accepts a product/variation ID and returns an array containing `status` and `message` elements.
 
