@@ -22,3 +22,22 @@ This method accepts a product/variation ID and returns an array containing `stat
 - If the function fails to retrieve the product cart status, the `status` in the array is false. The `message` element contains the corresponding error message.
 
 Refer to the source code for further insights.
+
+## add_to_cart
+
+**Function Description: Add Product/Variation to Cart with Specified Quantity**
+
+The function accepts a product/variation ID and a specified quantity, adding them to the cart. It updates the quantity if the product is already in the cart. However, if the same quantity is already in the cart, the function does nothing.
+
+**Logic**
+
+This function utilizes the WooCommerce built-in `add_to_cart` function. Its construction aims to handle success and error messages more efficiently, especially for scenarios where the product is already in the cart, out of stock, or unavailable for addition.
+
+**Usage**
+
+This method accepts a product/variation ID and a quantity (default 1), returning an array with `status` and `message` elements.
+
+- If the function successfully adds the product to the cart, the `status` is true.
+- If the function fails to add the product to the cart, the `status` in the array is false. The `message` element contains the corresponding error message.
+
+For further insights, refer to the source code.
