@@ -41,3 +41,45 @@ This method accepts a product/variation ID and a quantity (default 1), returning
 - If the function fails to add the product to the cart, the `status` in the array is false. The `message` element contains the corresponding error message.
 
 For further insights, refer to the source code.
+
+## get_product_quantity
+
+**Function Description: Retrieve Product Quantity Information**
+
+The function retrieves quantity information based on the provided parameters, returning either the WooCommerce cart quantity or the stock quantity depending on the specified user flag.
+
+**Logic**
+
+This function fetches the product quantity in the cart or the stock quantity based on the flag provided. It was developed alongside the WooCommerce built-in `get_stock_quantity` function to enhance error handling capabilities and provide cart quantity retrieval.
+
+**Usage**
+
+This method accepts a product ID, a flag (`stock` or `cart`), and a variation ID (for variable products), returning an array with `status`, `stock_quantity` or `cart_quantity`, and a `message` element.
+
+Please Note: For variable products, the function requires the variation ID and returns the stock quantity of the variation, not the parent product. If you need to retrieve the quantity of the parent product, we recommend using the WooCommerce built-in `get_stock_quantity` function.
+
+For further insights, refer to the source code.
+
+## remove_product_from_cart
+
+**Function Description: Remove Product from Cart**
+
+This function removes a product from the WooCommerce cart based on the provided product ID and optional variation ID.
+
+Note: While the variation ID is not mandatory for product removal, it's required for variable products. This ensures the product's presence in the cart, verified by the `is_product_in_cart` function.
+
+The `is_product_in_cart` function, in turn, requires the variation ID, adding an extra layer of confirmation before proceeding with product removal.
+
+**Logic**
+
+Our custom function utilizes the WooCommerce built-in `remove_cart_item` function to remove the product from the cart. It enhances error handling and passes the cart item key to `remove_cart_item` for execution.
+
+**Usage**
+
+This method accepts a product ID and a variation ID (for variable products) and removes the product from the cart.
+
+The function returns an array with `status` and `message` elements. 
+- If the removal is successful, it returns a `true` status and a corresponding success message.
+- If the function fails to remove the product from the cart, it returns a `false` status along with an error message.
+
+For further insights, refer to the source code.
