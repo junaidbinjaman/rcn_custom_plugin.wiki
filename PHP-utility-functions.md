@@ -83,3 +83,27 @@ The function returns an array with `status` and `message` elements.
 - If the function fails to remove the product from the cart, it returns a `false` status along with an error message.
 
 For further insights, refer to the source code.
+
+## update_cart_quantity
+
+**Function Description: Update Cart Quantity**
+
+This function modifies the quantity of a specified product in the WooCommerce cart.
+
+**Logic**
+
+The function requires both the product ID and the variation ID for variable products. We utilize the WooCommerce built-in `set_quantity` function to perform the quantity update.
+
+While the `set_quantity` function doesn't require the product ID to update the variation quantity in the cart, our function does. This is because we've incorporated additional utility functions that necessitate both IDs.
+
+This function also enhances error handling for various scenarios.
+
+**Usage**
+
+This method accepts a product ID, a new quantity number, and a variation ID (for variable products), updating the cart quantity accordingly.
+
+The function returns an array containing a `status` and `message` element. 
+- If the function fails to update the product quantity in the cart, it returns a `false` status along with an error message.
+- If the product quantity is updated successfully, it returns a `true` status, and the message element contains the corresponding success message.
+
+For further insights, refer to the source code.
