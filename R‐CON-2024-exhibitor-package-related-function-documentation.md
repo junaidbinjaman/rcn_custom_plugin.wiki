@@ -1,0 +1,23 @@
+## Page Overview
+
+This page serves as a comprehensive documentation of all functions built for the R-CON 2024 exhibitor package page. We provide detailed descriptions of our approach to building each function, along with the underlying logic behind our decisions. Additionally, we share the sources that inspired our approach.
+
+The order of documentation follows the sequence of user interaction on the exhibitor package page. For example, users encounter the steps first, so we document the development of the step-switching functionality initially, followed by the table floor selection function, table listing, and so forth. 
+
+This structured approach ensures that developers can easily understand the functionality of each feature and how they can rebuild a new function by copying the existing code, thus saving time and effort.
+
+## Step-Changing Feature
+
+**Functions Contributed to This Feature:**
+- `rcn_vpCartInitializer`
+- `rcn_vpPrevNextButtonHandler`
+- `rcn_vpStepSwitchHandler`
+
+**rcn_vpCartInitializer:**
+We've designed three top-level functions to manage the exhibitor package functionality. Among these, `rcn_vpCartInitializer` is vital. This function, triggered upon user landing on the exhibitor package page, coordinates the execution of `rcn_vpPrevNextButtonHandler` function and other necessary functions.
+
+**rcn_vpPrevNextButtonHandler:**
+This function, receiving a jQuery selector and a flag (`prev`, `next`), is crucial for initializing the active step number in the browser's local storage based on the provided flag. It calculates the total number of steps, starting from 0, to ensure proper functionality. Afterward, it calls the `rcn_vpStepSwitchHandler` function.
+
+**rcn_vpStepSwitchHandler:**
+Accepting a jQuery selector and the total number of steps as parameters, this function dynamically manages the visibility of navigation buttons (`rcn_vps-prev-button`, `rcn_vps-next-button`, `rcn_vps-checkout-button`) based on the active step number. Additionally, it ensures the visibility of the active step while hiding the rest. Moreover, it adds a click event listener to the step circle indicators (`rcn-vp-step-1-indicator`, `rcn-vp-step-2-indicator`, etc.) to enable smooth navigation between steps.
