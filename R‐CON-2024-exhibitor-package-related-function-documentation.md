@@ -46,3 +46,18 @@ Refer to the [table listing feature](#) for documentation on `rcn_vpTableListing
 **rcn_vpTableLocationIndicatorHandler:**
 Refer to the [table listing feature](#) for documentation on `rcn_vpTableLocationIndicatorHandler`.
 
+## Table listing feature
+
+**Functions Contributed to This Feature:**
+- `rcn_vpTableListingHandler`
+- `rcn_tableAvailabilityHandler`
+- `rcn_handleClickOnLi`
+- `rcn_vpTableLocationIndicatorHandler`
+- `rcn_tableActionHandler`
+- `rcn_vpCartVisualInteraction`
+- `rcn_addProductToCart`
+
+**rcn_vpTableListingHandler**
+The function accepts the jQuery selector and an array of object that contains list of all the table for the selected floor.
+
+
